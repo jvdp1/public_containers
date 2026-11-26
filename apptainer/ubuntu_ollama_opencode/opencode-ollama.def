@@ -34,12 +34,18 @@ From: ubuntu:24.04
 # %post - runs as root inside the build environment
 # -----------------------------------------------------------------------------
 %post
+    export PIPX_HOME=/opt/pipx
+    export PIPX_BIN_DIR=/opt/pipx/bin
+
+    mkdir -p "$PIPX_HOME" "$PIPX_BIN_DIR"
+
     export DEBIAN_FRONTEND=noninteractive
     export TZ=UTC
 
     # Base packages
     apt-get update && apt-get install -y --no-install-recommends \
 	build-essential \
+        poppler-utils \
 	gfortran \
 	make \
 	cmake \
@@ -64,6 +70,11 @@ From: ubuntu:24.04
         texlive-fonts-recommended \
         texlive-fonts-extra \
         latexmk \
+	uuid-dev \
+	pkg-config \
+	r-base \
+	r-cran-littler \
+	gnuplot \
         && rm -rf /var/lib/apt/lists/*
 
     # Locale
@@ -128,7 +139,10 @@ From: ubuntu:24.04
     export LANG=en_US.UTF-8
     export LANGUAGE=en_US:en
     export LC_ALL=en_US.UTF-8
+    export PIPX_HOME=/opt/pipx
+    export PIPX_BIN_DIR=/opt/pipx/bin
     export HOME=/root
+    export PATH=/opt/pipx/bin:/root/.local/bin:$PATH
     export NVIDIA_VISIBLE_DEVICES=all
     export NVIDIA_DRIVER_CAPABILITIES=compute,utility
     export OLLAMA_MODELS=/root/.ollama/models

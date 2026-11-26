@@ -116,7 +116,7 @@ From: ubuntu:24.04
     export HOME=/root
     export NVIDIA_VISIBLE_DEVICES=all
     export NVIDIA_DRIVER_CAPABILITIES=compute,utility
-    export VLLM_MODEL="${VLLM_MODEL:-Qwen/Qwen2.5-Coder-32B-Instruct}"
+    export VLLM_MODEL="${VLLM_MODEL:-Qwen/Qwen3.8-27B}"
     export VLLM_HOST="${VLLM_HOST:-127.0.0.1}"
     export VLLM_PORT="${VLLM_PORT:-8000}"
     export VLLM_MAX_MODEL_LEN="${VLLM_MAX_MODEL_LEN:-32768}"
@@ -156,8 +156,8 @@ From: ubuntu:24.04
         --bind $(pwd):/workspace \
       opencode-vllm.sif
 
-    Choose a Hugging Face model (default: Qwen/Qwen2.5-Coder-32B-Instruct):
-      VLLM_MODEL=Qwen/Qwen2.5-Coder-14B-Instruct apptainer run --nv \
+    Choose a Hugging Face model (default: Qwen/Qwen3.8-27B):
+      VLLM_MODEL=Qwen/Qwen3.8-27B apptainer run --nv \
         --bind $(pwd)/root-home:/root \
         --bind $(pwd):/workspace \
         opencode-vllm.sif
